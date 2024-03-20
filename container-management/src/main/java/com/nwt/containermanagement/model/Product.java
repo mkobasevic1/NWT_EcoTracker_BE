@@ -1,5 +1,6 @@
 package com.nwt.containermanagement.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -17,6 +18,7 @@ public class Product {
 
     @ManyToOne
     @JoinColumn(name = "container_id")
+    @JsonIgnore
     private Container container;
 
     // Constructors, getters, and setters
