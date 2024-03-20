@@ -26,12 +26,11 @@ public class Product {
     protected Product() {
     }
 
-    public Product(String name, int quantity, float mass, ProductType type, Container container) {
+    public Product(String name, int quantity, float mass, ProductType type) {
         this.name = name;
         this.quantity = quantity;
         this.mass = mass;
         this.type = type;
-        this.container = container;
     }
 
     public Container getContainer() {
