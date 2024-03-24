@@ -1,0 +1,81 @@
+package com.nwt.containermanagement.dto;
+
+import java.util.List;
+
+public class ContainerDTO
+{
+    private Long id;
+    private String address;
+    private int capacity;
+    private int occupancy;
+    private Long companyId;
+    private Long typeId;
+    private List<ProductDTO> products;
+
+    protected ContainerDTO() {}
+
+    public ContainerDTO(Long id, String address, int capacity, int occupancy, Long companyId, Long typeId) {
+        this.id = id;
+        this.address = address;
+        this.capacity = capacity;
+        this.occupancy = occupancy;
+        this.companyId = companyId;
+        this.typeId = typeId;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+
+    public int getOccupancy() {
+        return occupancy;
+    }
+
+    public void setOccupancy(int occupancy) {
+        this.occupancy = occupancy;
+    }
+
+    public Long getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(Long companyId) {
+        this.companyId = companyId;
+    }
+
+    public Long getTypeId() {
+        return typeId;
+    }
+
+    public void setTypeId(Long typeId) {
+        this.typeId = typeId;
+    }
+
+    public List<ProductDTO> getProducts() {
+        return products;
+    }
+
+    public void setProducts(List<ProductDTO> products) {
+        this.products = products;
+    }
+}

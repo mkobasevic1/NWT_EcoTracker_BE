@@ -1,7 +1,9 @@
 package com.nwt.containermanagement.controller;
 
+import com.nwt.containermanagement.dto.ContainerDTO;
+import com.nwt.containermanagement.dto.ProductDTO;
 import com.nwt.containermanagement.model.Container;
-import com.nwt.containermanagement.repository.ContainerRepository;
+import com.nwt.containermanagement.service.ContainerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,35 +13,35 @@ import java.util.Optional;
 @RequestMapping("/containers")
 public class ContainerController {
     @Autowired
-    private ContainerRepository containerRepository;
+    private ContainerService containerService;
 
     @GetMapping
     public Iterable<Container> getAllContainers() {
-        return containerRepository.findAll();
+        return containerService.getAllContainers();
     }
 
     @GetMapping("/{id}")
     public Container getContainerById(@PathVariable Long id) {
-        Optional<Container> container = containerRepository.findById(id);
-        return container.orElse(null);
+        return containerService.getContainer(id);
     }
 
     @PostMapping
-    public Container addContainer(@RequestBody Container container) {
-        return containerRepository.save(container);
+    public Container addContainer(@RequestBody ContainerDTO containerDTO) {
+        return containerService.createContainer(containerDTO);
     }
 
     @PutMapping("/{id}")
-    public Container updateContainer(@PathVariable Long id, @RequestBody Container container) {
-        if (!containerRepository.existsById(id)) {
-            return null; // Handle case where container with given ID doesn't exist
-        }
-        container.setId(id); // Ensure the ID from path variable is set to the entity
-        return containerRepository.save(container);
+    public Container updateContainer(@PathVariable Long id, @RequestBody ContainerDTO containerDTO) {
+        return containerService.updateContainer(id,containerDTO);
     }
 
     @DeleteMapping("/{id}")
     public void deleteContainer(@PathVariable Long id) {
-        containerRepository.deleteById(id);
+        containerService.deleteContainer(id);
+    }
+
+    @PostMapping("/{containerId}/products")
+    public ContainerDTO addProductToContainer(@PathVariable Long containerId, @RequestBody ProductDTO productDTO) {
+        return containerService.addProductToContainer(containerId, productDTO);
     }
 }
