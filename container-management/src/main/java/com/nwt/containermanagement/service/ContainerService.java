@@ -5,6 +5,7 @@ import com.nwt.containermanagement.dto.ProductDTO;
 import com.nwt.containermanagement.model.Container;
 import com.nwt.containermanagement.model.Product;
 import com.nwt.containermanagement.repository.ContainerRepository;
+import com.nwt.containermanagement.repository.ProductRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,7 +17,8 @@ import java.util.Optional;
 public class ContainerService {
     @Autowired
     private ContainerRepository containerRepository;
-
+    @Autowired
+    private ProductRepository productRepository;
     @Autowired
     private ModelMapper modelMapper;
 
@@ -57,6 +59,9 @@ public class ContainerService {
 
         // Convert ProductDTO to Product entity
         Product product = modelMapper.map(productDTO, Product.class);
+
+        product.setContainer(container);
+        productRepository.save(product);
 
         // Add product to container
         List<Product> products = container.getProducts();

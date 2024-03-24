@@ -9,6 +9,7 @@ public class ProductDTO {
     private float mass;
     private Long typeId;
 
+    protected ProductDTO() {}
     public ProductDTO(Long id, String name, int quantity, float mass, Long typeId) {
         this.id = id;
         this.name = name;
