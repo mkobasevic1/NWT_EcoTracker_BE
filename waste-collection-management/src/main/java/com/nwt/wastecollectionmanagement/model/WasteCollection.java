@@ -1,6 +1,8 @@
 package com.nwt.wastecollectionmanagement.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 import java.util.Date;
 
@@ -10,6 +12,7 @@ public class WasteCollection {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull(message = "Waste collection date must be provided")
     @Temporal(TemporalType.TIMESTAMP)
     private Date date;
 
@@ -21,6 +24,7 @@ public class WasteCollection {
     @JoinColumn(name = "truck_id")
     private Truck truck;
 
+    @Min(message = "Mass have to bee greater than 0", value = 0L)
     @Column(name = "collection_mass")
     private Float collectionMass;
 

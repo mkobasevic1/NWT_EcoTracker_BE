@@ -2,6 +2,10 @@ package com.nwt.wastecollectionmanagement.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 
 import java.util.List;
 
@@ -10,10 +14,13 @@ public class Depot {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @NotEmpty(message = "Depot's capacity must be provided")
     private Float capacity;
     private String city;
+    @NotBlank(message = "Address cannot be blank")
     private String address;
+    @Min(value = 0, message = "Occupancy must be between 0 and 100")
+    @Max(value = 100, message = "Occupancy must be between 0 and 100")
     private Integer occupancy;
 
     @OneToMany(mappedBy = "depot", cascade = CascadeType.ALL)

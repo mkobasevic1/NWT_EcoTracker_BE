@@ -4,9 +4,23 @@ import com.nwt.wastecollectionmanagement.dto.WasteCollectionDTO;
 import com.nwt.wastecollectionmanagement.model.WasteCollection;
 import com.nwt.wastecollectionmanagement.repository.WasteCollectionRepository;
 import com.nwt.wastecollectionmanagement.service.WasteCollectionService;
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+@OpenAPIDefinition(
+        info = @Info(
+                title = "API for waste-collection management app for EcoTracker app",
+                version = "1.0.0",
+                description = "This API is used as one of the microservices of EcoTracker app"
+        )
+)
+
+@Tag(name="Waste collections", description="Endpoints for waste collections")
 @RestController
 @RequestMapping("/waste-collections")
 public class WasteCollectionController {
@@ -14,26 +28,31 @@ public class WasteCollectionController {
     @Autowired
     private WasteCollectionService wasteCollectionService;
 
+    @Operation(summary = "Get all waste collections", description = "Get array of all waste collections")
     @GetMapping
     public Iterable<WasteCollection> getAllWasteCollections() {
         return wasteCollectionService.findAll();
     }
 
+    @Operation(summary = "Get waste collection", description = "Get waste collection by id")
     @GetMapping("/{id}")
     public WasteCollection getWasteCollectionById(@PathVariable Long id) {
         return wasteCollectionService.getById(id);
     }
 
+    @Operation(summary = "Add waste collection", description = "Add a new waste collection")
     @PostMapping
-    public WasteCollection addWasteCollection(@RequestBody WasteCollectionDTO wasteCollection) {
+    public WasteCollection addWasteCollection(@Valid @RequestBody WasteCollectionDTO wasteCollection) {
         return wasteCollectionService.createWasteCollection(wasteCollection);
     }
 
+    @Operation(summary = "Update waste collection", description = "Update an already existing waste collection")
     @PutMapping("/{id}")
     public WasteCollection updateWasteCollection(@PathVariable Long id, @RequestBody WasteCollectionDTO wasteCollection) {
         return wasteCollectionService.update(id,wasteCollection);
     }
 
+    @Operation(summary = "Delete waste collection", description = "Delete waste collection by id")
     @DeleteMapping("/{id}")
     public void deleteWasteCollection(@PathVariable Long id) {
         wasteCollectionService.delete(id);
