@@ -1,12 +1,21 @@
 package com.nwt.containermanagement.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
+
 import java.util.List;
 
 public class ContainerDTO
 {
     private Long id;
+    @NotBlank(message = "Address is required")
     private String address;
+    @PositiveOrZero(message = "Capacity must be zero or positive")
     private int capacity;
+    @Min(value = 0, message = "Occupancy must be between 0 and 100")
+    @Max(value = 100, message = "Occupancy must be between 0 and 100")
     private int occupancy;
     private Long companyId;
     private Long typeId;

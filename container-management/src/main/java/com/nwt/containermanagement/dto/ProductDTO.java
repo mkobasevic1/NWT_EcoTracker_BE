@@ -1,13 +1,19 @@
 package com.nwt.containermanagement.dto;
 
 import com.nwt.containermanagement.model.ProductType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
 
 public class ProductDTO {
     private Long id;
+    @NotBlank(message = "Name is required")
     private String name;
+    @PositiveOrZero(message = "Quantity must be zero or positive")
     private int quantity;
+    @PositiveOrZero(message = "Mass must be zero or positive")
     private float mass;
     private Long typeId;
+
 
     protected ProductDTO() {}
     public ProductDTO(Long id, String name, int quantity, float mass, Long typeId) {

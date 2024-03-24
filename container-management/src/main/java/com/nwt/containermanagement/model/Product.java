@@ -2,14 +2,19 @@ package com.nwt.containermanagement.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
 
 @Entity
 public class Product {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO)
     private Long id;
+    @NotBlank(message = "Name is required")
     private String name;
+    @PositiveOrZero(message = "Quantity must be zero or positive")
     private int quantity;
+    @PositiveOrZero(message = "Mass must be zero or positive")
     private float mass;
 
     @ManyToOne
