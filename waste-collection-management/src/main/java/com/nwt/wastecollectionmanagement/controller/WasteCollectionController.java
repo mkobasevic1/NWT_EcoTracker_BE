@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @OpenAPIDefinition(
@@ -42,7 +43,7 @@ public class WasteCollectionController {
 
     @Operation(summary = "Add waste collection", description = "Add a new waste collection")
     @PostMapping
-    public WasteCollection addWasteCollection(@Valid @RequestBody WasteCollectionDTO wasteCollection) {
+    public ResponseEntity<String> addWasteCollection(@RequestBody WasteCollectionDTO wasteCollection) {
         return wasteCollectionService.createWasteCollection(wasteCollection);
     }
 

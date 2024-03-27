@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -30,7 +31,7 @@ public class TruckController {
 
     @Operation(summary = "Add truck", description = "Add a new truck")
     @PostMapping
-    public Truck addTruck(@Valid @RequestBody Truck truck) {
+    public ResponseEntity<String> addTruck(@RequestBody Truck truck) {
         return tuckService.addTruck(truck);
     }
 

@@ -4,8 +4,16 @@ import com.nwt.wastecollectionmanagement.dto.WasteCollectionDTO;
 import com.nwt.wastecollectionmanagement.model.WasteCollection;
 import com.nwt.wastecollectionmanagement.repository.WasteCollectionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.modelmapper.ModelMapper;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.Validator;
+
+import java.util.Optional;
+
 @Service
 public class WasteCollectionService {
 
@@ -15,12 +23,26 @@ public class WasteCollectionService {
     @Autowired
     private ModelMapper modelMapper;
 
-    public WasteCollection createWasteCollection(WasteCollectionDTO wasteCollectionDTO) {
+    @Autowired
+    Validator validator;
+
+    public ResponseEntity<String> createWasteCollection(WasteCollectionDTO wasteCollectionDTO) {
+        Errors errors = new BeanPropertyBindingResult(wasteCollectionDTO, "WasteCollection");
+        validator.validate(wasteCollectionDTO,errors);
+        if (errors.hasErrors()) {
+            Optional<FieldError> fieldError = errors.getFieldErrors().stream().findFirst();
+            String body = "Validation failed: ";
+            if(fieldError.isPresent()){
+                body += fieldError.get().getDefaultMessage();
+            }
+            return ResponseEntity.badRequest().body(body);
+        }
         // Convert WasteCollectionDTO to WasteCollection entity
         WasteCollection wasteCollection = modelMapper.map(wasteCollectionDTO, WasteCollection.class);
 
         // Save the WasteCollection entity
-        return wasteCollectionRepository.save(wasteCollection);
+        wasteCollectionRepository.save(wasteCollection);
+        return ResponseEntity.ok("Depot created successfully");
     }
 
     public Iterable<WasteCollection> findAll(){

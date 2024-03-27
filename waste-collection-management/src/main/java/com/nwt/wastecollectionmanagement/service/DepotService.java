@@ -3,7 +3,12 @@ package com.nwt.wastecollectionmanagement.service;
 import com.nwt.wastecollectionmanagement.model.Depot;
 import com.nwt.wastecollectionmanagement.repository.DepotRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.Validator;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -12,6 +17,8 @@ import java.util.Optional;
 public class DepotService {
     @Autowired
     private DepotRepository depotRepository;
+    @Autowired
+    private Validator validator;
 
     public Iterable<Depot> getAll() {
         return depotRepository.findAll();
@@ -22,8 +29,19 @@ public class DepotService {
         return container.orElse(null);
     }
 
-    public Depot addDepot(Depot depot) {
-        return depotRepository.save(depot);
+    public ResponseEntity<String> addDepot(Depot depot) {
+        Errors errors = new BeanPropertyBindingResult(depot, "depot");
+        validator.validate(depot,errors);
+        if (errors.hasErrors()) {
+            Optional<FieldError> fieldError = errors.getFieldErrors().stream().findFirst();
+            String body = "Validation failed: ";
+            if(fieldError.isPresent()){
+                body += fieldError.get().getDefaultMessage();
+            }
+            return ResponseEntity.badRequest().body(body);
+        }
+        depotRepository.save(depot);
+        return ResponseEntity.ok("Depot created successfully");
     }
 
     public Depot updateDepot(Long id, Depot depot) {

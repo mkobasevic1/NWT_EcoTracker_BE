@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Optional;
@@ -31,7 +32,7 @@ public class DepotController {
 
     @Operation(summary = "Add depot", description = "Add a new depot")
     @PostMapping
-    public Depot addDepot(@Valid @RequestBody Depot depot) {
+    public ResponseEntity<String> addDepot(@RequestBody Depot depot) {
         return depotService.addDepot(depot);
     }
 
