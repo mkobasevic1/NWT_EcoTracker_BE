@@ -8,7 +8,12 @@ import com.nwt.containermanagement.repository.ContainerRepository;
 import com.nwt.containermanagement.repository.ProductRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.Validator;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,10 +27,23 @@ public class ContainerService {
     @Autowired
     private ModelMapper modelMapper;
 
-    public Container createContainer(ContainerDTO containerDTO) {
-        Container container = modelMapper.map(containerDTO, Container.class);
+    @Autowired
+    private Validator validator;
 
-        return containerRepository.save(container);
+    public ResponseEntity<String> createContainer(ContainerDTO containerDTO) {
+        Errors errors = new BeanPropertyBindingResult(containerDTO, "container");
+        validator.validate(containerDTO,errors);
+        if (errors.hasErrors()) {
+            Optional<FieldError> fieldError = errors.getFieldErrors().stream().findFirst();
+            String body = "Validation failed: ";
+            if(fieldError.isPresent()){
+                body += fieldError.get().getDefaultMessage();
+            }
+            return ResponseEntity.badRequest().body(body);
+        }
+        Container container = modelMapper.map(containerDTO, Container.class);
+        containerRepository.save(container);
+        return ResponseEntity.ok("Container created successfully");
     }
 
     public Iterable<Container> getAllContainers() {

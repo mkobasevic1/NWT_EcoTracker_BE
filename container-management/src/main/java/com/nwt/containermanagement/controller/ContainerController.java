@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +25,6 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Containers", description = "Endpoints related to container management")
 @RestController
 @RequestMapping("/containers")
-@Validated
 public class ContainerController {
     @Autowired
     private ContainerService containerService;
@@ -43,7 +43,7 @@ public class ContainerController {
 
     @Operation(summary = "Add a container", description = "Add new container")
     @PostMapping
-    public Container addContainer(@Valid @RequestBody ContainerDTO containerDTO) {
+    public ResponseEntity<String> addContainer(@RequestBody ContainerDTO containerDTO) {
         return containerService.createContainer(containerDTO);
     }
 

@@ -5,17 +5,13 @@ import com.nwt.containermanagement.model.Product;
 import com.nwt.containermanagement.service.ProductService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @Tag(name = "Products", description = "Endpoints related to products")
 @RestController
 @RequestMapping("/products")
-@Validated
 public class ProductController {
     @Autowired
     private ProductService productService;
@@ -34,7 +30,7 @@ public class ProductController {
 
     @Operation(summary = "Add product", description = "Add a new product")
     @PostMapping
-    public Product addProduct(@Valid @RequestBody ProductDTO productDTO) {
+    public ResponseEntity<String> addProduct(@RequestBody ProductDTO productDTO) {
         return productService.createProduct(productDTO);
     }
 

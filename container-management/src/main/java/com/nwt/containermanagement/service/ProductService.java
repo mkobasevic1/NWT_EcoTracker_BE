@@ -5,8 +5,12 @@ import com.nwt.containermanagement.model.Product;
 import com.nwt.containermanagement.repository.ProductRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.Validator;
 
 import java.util.Optional;
 
@@ -15,14 +19,25 @@ public class ProductService {
 
     @Autowired
     private ProductRepository productRepository;
-
     @Autowired
     private ModelMapper modelMapper;
+    @Autowired
+    private Validator validator;
 
-    public Product createProduct(ProductDTO productDTO) {
+    public ResponseEntity<String> createProduct(ProductDTO productDTO) {
+        Errors errors = new BeanPropertyBindingResult(productDTO, "productType");
+        validator.validate(productDTO,errors);
+        if (errors.hasErrors()) {
+            Optional<FieldError> fieldError = errors.getFieldErrors().stream().findFirst();
+            String body = "Validation failed: ";
+            if(fieldError.isPresent()){
+                body += fieldError.get().getDefaultMessage();
+            }
+            return ResponseEntity.badRequest().body(body);
+        }
         Product product = modelMapper.map(productDTO, Product.class);
-
-        return productRepository.save(product);
+        productRepository.save(product);
+        return ResponseEntity.ok("Product created successfully");
     }
 
     public Iterable<Product> getAllProducts() {
