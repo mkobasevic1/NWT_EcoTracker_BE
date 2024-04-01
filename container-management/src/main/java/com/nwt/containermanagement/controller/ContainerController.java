@@ -64,4 +64,9 @@ public class ContainerController {
     public ContainerDTO addProductToContainer(@PathVariable Long containerId, @RequestBody ProductDTO productDTO) {
         return containerService.addProductToContainer(containerId, productDTO);
     }
+    @Operation(summary = "Empty container", description = "Empty container with id")
+    @PostMapping("/{containerId}/empty")
+    public ResponseEntity<String> emptyContainer(@PathVariable Long containerId) {
+        return containerService.emptyContainer(containerId);
+    }
 }

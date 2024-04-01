@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/container-management/pom.xml" />
         <option value="$PROJECT_DIR$/waste-collection-management/pom.xml" />
+        <option value="$PROJECT_DIR$/user-management/pom.xml" />
       </list>
     </option>
   </component>

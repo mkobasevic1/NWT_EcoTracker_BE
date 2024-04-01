@@ -15,6 +15,7 @@ import org.springframework.validation.Errors;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.Validator;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -89,5 +90,21 @@ public class ContainerService {
 
         // Convert Container entity back to ContainerDTO and return
         return modelMapper.map(container, ContainerDTO.class);
+    }
+
+    public ResponseEntity<String> emptyContainer(Long containerId){
+        Container container = containerRepository.findById(containerId).orElse(null);
+        if (container == null) {
+            return ResponseEntity.badRequest().body("Contianer with id: "+containerId+" does not exist");
+        }
+
+        List<Product> products = container.getProducts();
+        for(Product p : products){
+            p.setContainer(null);
+        };
+
+        container.setProducts(new ArrayList<>());
+        containerRepository.save(container);
+        return ResponseEntity.ok("Container is emptied successfully");
     }
 }
