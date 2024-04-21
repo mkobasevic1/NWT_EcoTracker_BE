@@ -1,6 +1,7 @@
 package com.nwt.usermanagement.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.Date;
 
@@ -12,8 +13,13 @@ public class Carrier {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
+    @NotBlank(message = "First name is required")
     private String firstName;
+
+    @NotBlank(message = "Last name is required")
     private String lastName;
+    @NotBlank(message = "Truck id is required")
     private String truckId;
     private Date birthDate;
 

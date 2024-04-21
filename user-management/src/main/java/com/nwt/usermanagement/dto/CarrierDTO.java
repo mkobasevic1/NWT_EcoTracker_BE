@@ -1,13 +1,22 @@
 package com.nwt.usermanagement.dto;
 
+import jakarta.validation.constraints.NotBlank;
+
 import java.util.Date;
 
 public class CarrierDTO {
     private Long id;
 
+    @NotBlank(message = "User id is required")
     private Long userId;
+
+    @NotBlank(message = "First name is required")
     private String firstName;
+
+    @NotBlank(message = "Last name is required")
     private String lastName;
+
+    @NotBlank(message = "Truck id is required")
     private String truckId;
     private Date birthDate;
 

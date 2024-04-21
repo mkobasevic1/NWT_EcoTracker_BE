@@ -1,11 +1,21 @@
 package com.nwt.usermanagement.dto;
 
+
+import jakarta.validation.constraints.NotBlank;
+
 public class UserDTO {
     private Long id;
+
+    @NotBlank(message = "Username is required")
     private String username;
+
+    @NotBlank(message = "Password is required")
     private String password;
+
+    @NotBlank(message = "Email is required")
     private String email;
 
+    @NotBlank(message = "Role id is required")
     private Long roleId;
 
     protected UserDTO() {}
