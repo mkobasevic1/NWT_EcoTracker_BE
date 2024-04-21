@@ -14,9 +14,9 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="container-management" options="-parameters" />
+      <module name="container-management" options="" />
       <module name="user-management" options="-parameters" />
-      <module name="waste-collection-management" options="-parameters" />
+      <module name="waste-collection-management" options="" />
     </option>
   </component>
 </project>
