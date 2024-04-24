@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @OpenAPIDefinition(
         info = @Info(
-                title = "API for container-management app for EcoTracker app",
+                title = "API for container-management microservice for EcoTracker app",
                 version = "1.0.0",
                 description = "This API is used as one of the microservices of EcoTracker app"
         )

@@ -20,6 +20,14 @@ public class Truck {
     @Column(name = "carrier_id")
     private Long carrierId; // Assuming carrierId is the foreign key from another microservice
 
+    public List<WasteCollection> getWasteCollections() {
+        return wasteCollections;
+    }
+
+    public void setWasteCollections(List<WasteCollection> wasteCollections) {
+        this.wasteCollections = wasteCollections;
+    }
+
     @OneToMany(mappedBy = "truck", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<WasteCollection> wasteCollections;

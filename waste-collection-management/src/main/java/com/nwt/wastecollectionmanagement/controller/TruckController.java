@@ -46,4 +46,10 @@ public class TruckController {
     public void deleteTruck(@PathVariable Long id) {
         tuckService.deleteTruck(id);
     }
+
+    @Operation(summary = "Empty the truck", description = "Set Waste Collections to depot")
+    @PutMapping("/{truckId}/depot/{depotId}")
+    public ResponseEntity<String> emptyTruck(@PathVariable Long truckId, @PathVariable Long depotId) {
+        return tuckService.emptyTruck(truckId,depotId);
+    }
 }
