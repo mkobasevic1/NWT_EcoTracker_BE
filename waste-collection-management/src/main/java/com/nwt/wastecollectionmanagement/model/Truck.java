@@ -35,10 +35,11 @@ public class Truck {
     // Constructors, getters, and setters
     protected Truck() {};
 
-    public Truck(Float capacity, String licensePlate, Long carrierId) {
+    public Truck(Float capacity, String licensePlate, Long carrierId, List<WasteCollection> wasteCollections) {
         this.capacity = capacity;
         this.licensePlate = licensePlate;
         this.carrierId = carrierId;
+        this.wasteCollections = wasteCollections;
     }
 
     public Long getId() {

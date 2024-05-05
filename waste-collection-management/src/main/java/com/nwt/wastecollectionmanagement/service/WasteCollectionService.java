@@ -12,6 +12,8 @@ import org.springframework.validation.Errors;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.Validator;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -42,7 +44,7 @@ public class WasteCollectionService {
 
         // Save the WasteCollection entity
         wasteCollectionRepository.save(wasteCollection);
-        return ResponseEntity.ok("Depot created successfully");
+        return ResponseEntity.ok("Wast collection created successfully");
     }
 
     public Iterable<WasteCollection> findAll(){
@@ -64,5 +66,15 @@ public class WasteCollectionService {
 
     public void delete(Long id){
         wasteCollectionRepository.deleteById(id);
+    }
+
+    public Iterable<WasteCollection> findForTruck(Long truckId){
+        List<WasteCollection> wasteCollectionList = new ArrayList<WasteCollection>();
+        wasteCollectionRepository.findAll().forEach((wasteCollection -> {
+            if(wasteCollection.getTruckId().getId()==truckId){
+                wasteCollectionList.add(wasteCollection);
+            }
+        }));
+        return wasteCollectionList;
     }
 }

@@ -3,16 +3,17 @@ package com.nwt.containermanagement.controller;
 import com.nwt.containermanagement.dto.ContainerDTO;
 import com.nwt.containermanagement.dto.ProductDTO;
 import com.nwt.containermanagement.model.Container;
+import com.nwt.containermanagement.model.Product;
 import com.nwt.containermanagement.service.ContainerService;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @OpenAPIDefinition(
         info = @Info(
@@ -64,9 +65,21 @@ public class ContainerController {
     public ContainerDTO addProductToContainer(@PathVariable Long containerId, @RequestBody ProductDTO productDTO) {
         return containerService.addProductToContainer(containerId, productDTO);
     }
-    @Operation(summary = "Empty container", description = "Empty container with id")
-    @PostMapping("/{containerId}/empty")
-    public ResponseEntity<String> emptyContainer(@PathVariable Long containerId) {
+
+    @GetMapping("/{containerId}/empty")
+    public Float emptyContainer(@PathVariable Long containerId) {
         return containerService.emptyContainer(containerId);
+    }
+
+    @Operation(summary = "Get products", description = "Get all products from the container")
+    @GetMapping("/{containerId}/products")
+    public List<Product> getProducts(@PathVariable Long containerId) {
+        return containerService.getProductsFromContainer(containerId);
+    }
+
+    @Operation(summary = "Get container's address by id", description = "Get a container name seached by id")
+    @GetMapping("/{id}/address")
+    public ResponseEntity<String> getContainerAddressById(@PathVariable Long id) {
+        return ResponseEntity.ok(containerService.getContainer(id).getAddress());
     }
 }
