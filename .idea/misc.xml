@@ -9,6 +9,7 @@
         <option value="$PROJECT_DIR$/user-management/pom.xml" />
         <option value="$PROJECT_DIR$/eurekaservice/pom.xml" />
         <option value="$PROJECT_DIR$/eureka-server/pom.xml" />
+        <option value="$PROJECT_DIR$/system-events/pom.xml" />
       </list>
     </option>
   </component>
