@@ -5,7 +5,12 @@ import com.nwt.usermanagement.model.Company;
 import com.nwt.usermanagement.repository.CompanyRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.Validator;
 
 import java.util.Optional;
 
@@ -17,10 +22,23 @@ public class CompanyService {
     @Autowired
     private ModelMapper modelMapper;
 
-    public Company createCompany(CompanyDTO companyDTO) {
-        Company company = modelMapper.map(companyDTO, Company.class);
+    @Autowired
+    private Validator validator;
 
-        return companyRepository.save(company);
+    public ResponseEntity<String> createCompany(CompanyDTO companyDTO) {
+        Errors errors = new BeanPropertyBindingResult(companyDTO, "company");
+        validator.validate(companyDTO,errors);
+        if (errors.hasErrors()) {
+            Optional<FieldError> fieldError = errors.getFieldErrors().stream().findFirst();
+            String body = "Validation failed: ";
+            if(fieldError.isPresent()){
+                body += fieldError.get().getDefaultMessage();
+            }
+            return ResponseEntity.badRequest().body(body);
+        }
+        Company company = modelMapper.map(companyDTO, Company.class);
+        companyRepository.save(company);
+        return ResponseEntity.ok("company created successfully");
     }
     public Iterable<Company> getAllCompanies() {
         return companyRepository.findAll();

@@ -7,8 +7,8 @@ import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -41,7 +41,7 @@ public class CarrierController {
 
     @Operation(summary = "Add a carrier", description = "Add new carrier")
     @PostMapping
-    public Carrier addCarrier(@Valid @RequestBody CarrierDTO carrierDTO) {
+    public ResponseEntity<String> addCarrier(@RequestBody CarrierDTO carrierDTO) {
         return carrierService.createCarrier(carrierDTO);
     }
 
