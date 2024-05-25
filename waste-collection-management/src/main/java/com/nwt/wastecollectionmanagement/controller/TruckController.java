@@ -1,5 +1,6 @@
 package com.nwt.wastecollectionmanagement.controller;
 
+import com.nwt.wastecollectionmanagement.dto.TruckDTO;
 import com.nwt.wastecollectionmanagement.model.Truck;
 import com.nwt.wastecollectionmanagement.service.TuckService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -23,7 +24,7 @@ public class TruckController {
         return tuckService.getAllTrucks();
     }
 
-    @Operation(summary = "Get depots", description = "Get one truck by id")
+    @Operation(summary = "Get truck", description = "Get one truck by id")
     @GetMapping("/{id}")
     public Truck getTruckById(@PathVariable Long id) {
         return tuckService.getTruckById(id);
@@ -31,19 +32,37 @@ public class TruckController {
 
     @Operation(summary = "Add truck", description = "Add a new truck")
     @PostMapping
-    public ResponseEntity<String> addTruck(@RequestBody Truck truck) {
-        return tuckService.addTruck(truck);
+    public ResponseEntity<String> addTruck(@RequestBody TruckDTO truckDTO) {
+        return tuckService.addTruck(truckDTO);
     }
 
     @Operation(summary = "Update truck", description = "Update an already existing truck")
     @PutMapping("/{id}")
-    public Truck updateTruck(@PathVariable Long id, @RequestBody Truck truck) {
-        return tuckService.updateTruck(id,truck);
+    public Truck updateTruck(@PathVariable Long id, @RequestBody TruckDTO truckDTO) {
+        return tuckService.updateTruck(id,truckDTO);
     }
 
     @Operation(summary = "Delete truck", description = "Delete truck by id")
     @DeleteMapping("/{id}")
     public void deleteTruck(@PathVariable Long id) {
         tuckService.deleteTruck(id);
+    }
+
+    @Operation(summary = "Empty the truck", description = "Set Waste Collections to depot")
+    @PutMapping("/{truckId}/depot/{depotId}")
+    public ResponseEntity<String> emptyTruck(@PathVariable Long truckId, @PathVariable Long depotId) {
+        return tuckService.emptyTruck(truckId,depotId);
+    }
+
+    @Operation(summary = "Collect waste", description = "Collect waste with the truck")
+    @PutMapping("/{truckId}/container/{containerId}")
+    public ResponseEntity<String> collectWasteFromContainer(@PathVariable Long truckId, @PathVariable Long containerId) {
+        return tuckService.collectWasteFromContainer(truckId,containerId);
+    }
+
+    @Operation(summary = "Truck + container address", description = "Truck + container address")
+    @GetMapping("/{truckId}/containeraddress/{containerId}")
+    public ResponseEntity<String> truckAndContainer(@PathVariable Long truckId, @PathVariable Long containerId) {
+        return tuckService.getTruckandContainerAddress(truckId,containerId);
     }
 }

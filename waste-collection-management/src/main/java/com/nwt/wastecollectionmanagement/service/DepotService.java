@@ -54,4 +54,8 @@ public class DepotService {
     public void deleteDepot(Long id) {
         depotRepository.deleteById(id);
     }
+
+    public boolean existsById(Long id){
+        return depotRepository.existsById(id);
+    }
 }

@@ -20,6 +20,14 @@ public class Truck {
     @Column(name = "carrier_id")
     private Long carrierId; // Assuming carrierId is the foreign key from another microservice
 
+    public List<WasteCollection> getWasteCollections() {
+        return wasteCollections;
+    }
+
+    public void setWasteCollections(List<WasteCollection> wasteCollections) {
+        this.wasteCollections = wasteCollections;
+    }
+
     @OneToMany(mappedBy = "truck", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<WasteCollection> wasteCollections;
@@ -27,10 +35,11 @@ public class Truck {
     // Constructors, getters, and setters
     protected Truck() {};
 
-    public Truck(Float capacity, String licensePlate, Long carrierId) {
+    public Truck(Float capacity, String licensePlate, Long carrierId, List<WasteCollection> wasteCollections) {
         this.capacity = capacity;
         this.licensePlate = licensePlate;
         this.carrierId = carrierId;
+        this.wasteCollections = wasteCollections;
     }
 
     public Long getId() {

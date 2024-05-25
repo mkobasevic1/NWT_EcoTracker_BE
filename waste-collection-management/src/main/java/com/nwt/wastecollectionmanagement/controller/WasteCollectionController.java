@@ -13,6 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @OpenAPIDefinition(
         info = @Info(
                 title = "API for waste-collection management app for EcoTracker app",
@@ -39,6 +41,12 @@ public class WasteCollectionController {
     @GetMapping("/{id}")
     public WasteCollection getWasteCollectionById(@PathVariable Long id) {
         return wasteCollectionService.getById(id);
+    }
+
+    @Operation(summary = "Get waste collections for the truck", description = "Get waste collections for the truck")
+    @GetMapping("/truck/{truckId}")
+    public Iterable<WasteCollection> findForTruck(@PathVariable Long truckId) {
+        return wasteCollectionService.findForTruck(truckId);
     }
 
     @Operation(summary = "Add waste collection", description = "Add a new waste collection")

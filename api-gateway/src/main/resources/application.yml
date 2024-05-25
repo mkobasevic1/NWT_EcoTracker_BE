@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        ##container-management route
+        - id: container-management
+          uri: lb://container-management
+          predicates:
+            - Path=/container-management/**
+          filters:
+            - StripPrefix=1
+        ##waste-collection-management route
+        - id: waste-collection-management
+          uri: lb://waste-collection-management
+          predicates:
+            - Path=/waste-collection-management/**
+          filters:
+            - StripPrefix=1
+management:
+  endpoint:
+    gateway:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: gateway
+
+server:
+  port: 8089

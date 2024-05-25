@@ -92,19 +92,26 @@ public class ContainerService {
         return modelMapper.map(container, ContainerDTO.class);
     }
 
-    public ResponseEntity<String> emptyContainer(Long containerId){
+    public Float emptyContainer(Long containerId){
         Container container = containerRepository.findById(containerId).orElse(null);
         if (container == null) {
-            return ResponseEntity.badRequest().body("Contianer with id: "+containerId+" does not exist");
+            return 0.F;
         }
 
         List<Product> products = container.getProducts();
+        Float mass = 0.F;
         for(Product p : products){
             p.setContainer(null);
+            mass+=p.getMass();
         };
 
         container.setProducts(new ArrayList<>());
         containerRepository.save(container);
-        return ResponseEntity.ok("Container is emptied successfully");
+        return mass;
+    }
+
+    public List<Product> getProductsFromContainer(Long containerId){
+        Container container = containerRepository.findById(containerId).orElse(null);
+        return container.getProducts();
     }
 }
