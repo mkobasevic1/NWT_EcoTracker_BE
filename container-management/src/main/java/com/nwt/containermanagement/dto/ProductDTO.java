@@ -13,15 +13,25 @@ public class ProductDTO {
     @PositiveOrZero(message = "Mass must be zero or positive")
     private float mass;
     private Long typeId;
+    private Long containerId;
 
 
     protected ProductDTO() {}
-    public ProductDTO(Long id, String name, int quantity, float mass, Long typeId) {
+    public ProductDTO(Long id, String name, int quantity, float mass, Long typeId, Long containerId) {
         this.id = id;
         this.name = name;
         this.quantity = quantity;
         this.mass = mass;
         this.typeId = typeId;
+        this.containerId = containerId;
+    }
+
+    public Long getContainerId() {
+        return containerId;
+    }
+
+    public void setContainerId(Long containerId) {
+        this.containerId = containerId;
     }
 
     public Long getId() {

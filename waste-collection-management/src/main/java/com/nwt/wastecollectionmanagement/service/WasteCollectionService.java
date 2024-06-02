@@ -13,6 +13,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.validation.Validator;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -64,6 +65,15 @@ public class WasteCollectionService {
         return wasteCollectionRepository.save(wc);
     }
 
+    public WasteCollection changeWasteColelctionStatus(Long id, int status){
+        if (!wasteCollectionRepository.existsById(id)) {
+            return null; // Handle case where waste collection with given ID doesn't exist
+        }
+        WasteCollection wasteCollection = wasteCollectionRepository.findById(id).orElse(null);
+        wasteCollection.setStatus(status);
+        return wasteCollectionRepository.save(wasteCollection);
+    }
+
     public void delete(Long id){
         wasteCollectionRepository.deleteById(id);
     }
@@ -76,5 +86,22 @@ public class WasteCollectionService {
             }
         }));
         return wasteCollectionList;
+    }
+
+    public WasteCollectionDTO findActiveForTruck(Long truckId){
+        List<WasteCollection> wasteCollectionList = new ArrayList<WasteCollection>();
+        wasteCollectionRepository.findAll().forEach((wasteCollection -> {
+            if(wasteCollection.getTruckId().getId()==truckId && wasteCollection.getStatus()==1){
+                wasteCollectionList.add(wasteCollection);
+            }
+        }));
+        if(wasteCollectionList.size() > 0){
+            WasteCollection first = wasteCollectionList.get(0);
+            return new WasteCollectionDTO(first.getId(),first.getDate(),null,truckId,first.getCollectionMass(),1);
+        }
+        WasteCollectionDTO newActive = new WasteCollectionDTO(null,new Date(),null,truckId,0F,1);
+        WasteCollection wasteCollection = modelMapper.map(newActive, WasteCollection.class);
+        wasteCollectionRepository.save(wasteCollection);
+        return newActive;
     }
 }

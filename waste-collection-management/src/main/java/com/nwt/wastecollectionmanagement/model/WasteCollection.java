@@ -28,15 +28,27 @@ public class WasteCollection {
     @Column(name = "collection_mass")
     private Float collectionMass;
 
+    @Min(message = "Status can only be 0 or 1", value = 0)
+    @Column(name = "status")
+    private int status;
     // Constructors, getters, and setters
 
     protected WasteCollection(){};
 
-    public WasteCollection(Date date, Depot depot, Truck truck, Float collectionMass) {
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    public WasteCollection(Date date, Depot depot, Truck truck, Float collectionMass, int status) {
         this.date = date;
         this.depot = depot;
         this.truck = truck;
         this.collectionMass = collectionMass;
+        this.status = status;
     }
 
     public Long getId() {

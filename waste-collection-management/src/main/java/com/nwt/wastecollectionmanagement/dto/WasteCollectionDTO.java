@@ -9,15 +9,26 @@ public class WasteCollectionDTO {
     private Long truckId;
     private Float collectionMass;
 
+    private int status;
+
     // Constructors, getters, and setters
 
 
-    public WasteCollectionDTO(Long id, Date date, Long depotId, Long truckId, Float collectionMass) {
+    public WasteCollectionDTO(Long id, Date date, Long depotId, Long truckId, Float collectionMass, int status) {
         this.id = id;
         this.date = date;
         this.depotId = depotId;
         this.truckId = truckId;
         this.collectionMass = collectionMass;
+        this.status = status;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
     }
 
     public Long getId() {

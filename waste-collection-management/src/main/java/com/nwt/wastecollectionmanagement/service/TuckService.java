@@ -18,10 +18,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.validation.Validator;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class TuckService {
@@ -85,10 +82,12 @@ public class TuckService {
         Optional<Depot> depot = depotService.findById(depotId);
         List<WasteCollection> depotWasteCollections = depot.get().getWasteCollections();
         Optional<Truck> truck = truckRepository.findById(truckId);
-        List<WasteCollection> truckWasteCollections = truck.get().getWasteCollections();
-        depotWasteCollections.addAll(truckWasteCollections);
-        truck.get().setWasteCollections(new ArrayList<WasteCollection>());
-        truckRepository.save(truck.get());
+        WasteCollectionDTO truckWasteCollectionDTO = wasteCollectionService.findActiveForTruck(truckId);
+        WasteCollection wasteCollection = modelMapper.map(truckWasteCollectionDTO,WasteCollection.class);
+        depotWasteCollections.add(wasteCollection);
+        truckWasteCollectionDTO.setStatus(0);
+        truckWasteCollectionDTO.setDepotId(depotId);
+        wasteCollectionService.update(truckWasteCollectionDTO.getId(),truckWasteCollectionDTO);
         return ResponseEntity.ok("Truck is empty");
     }
 
@@ -102,16 +101,11 @@ public class TuckService {
         if(response.hasBody() && response.getBody()==0.F){
             return ResponseEntity.badRequest().body("Container with id "+containerId+" does not exist");
         }
-        WasteCollection wasteCollection = new WasteCollection(new Date(),null,truck,response.getBody());
 
-        List<WasteCollection> truckCollections = truck.getWasteCollections();
-        if(truckCollections!=null)
-            truckCollections.add(wasteCollection);
-        else{
-            truckCollections = new ArrayList<WasteCollection>();
-            truckCollections.add(wasteCollection);
-        }
-        wasteCollectionService.createWasteCollection(new WasteCollectionDTO(wasteCollection.getId(),new Date(),null,truckId,wasteCollection.getCollectionMass()));
+        WasteCollectionDTO activeWasteCollection = wasteCollectionService.findActiveForTruck(truckId);
+
+        activeWasteCollection.setCollectionMass(activeWasteCollection.getCollectionMass()+response.getBody());
+        wasteCollectionService.update(activeWasteCollection.getId(),activeWasteCollection);
         return ResponseEntity.ok("Waste collected");
     }
 

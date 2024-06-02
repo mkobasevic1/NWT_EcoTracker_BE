@@ -1,5 +1,6 @@
 package com.nwt.containermanagement.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -27,21 +28,27 @@ public class Container {
 
     private String companyId;
 
+    @JsonIgnore
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "container")
     private List<Product> products;
+
+    @Min(value = 0, message = "Status can be 0 - Active or 1 - Waiting for collection")
+    @Max(value = 1, message = "Status can be 0 - Active or 1 - Waiting for collection")
+    private int status;
 
     // Constructors, getters, and setters
 
     protected Container() {
     }
 
-    public Container(String address, int capacity, int occupancy, ProductType type, String companyId, List<Product> products) {
+    public Container(String address, int capacity, int occupancy, ProductType type, String companyId, List<Product> products, int status) {
         this.address = address;
         this.capacity = capacity;
         this.occupancy = occupancy;
         this.type = type;
         this.companyId = companyId;
         this.products = products;
+        this.status = status;
     }
 
     public Long getId() {
@@ -50,6 +57,14 @@ public class Container {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
     }
 
     public String getAddress() {

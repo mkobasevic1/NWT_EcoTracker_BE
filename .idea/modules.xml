@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/NWT_EcoTracker_BE.iml" filepath="$PROJECT_DIR$/.idea/NWT_EcoTracker_BE.iml" />
+      <module fileurl="file://$PROJECT_DIR$/system-events/system-events.iml" filepath="$PROJECT_DIR$/system-events/system-events.iml" />
     </modules>
   </component>
 </project>

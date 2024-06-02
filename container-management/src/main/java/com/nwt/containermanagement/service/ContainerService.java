@@ -1,5 +1,6 @@
 package com.nwt.containermanagement.service;
 
+import com.nwt.containermanagement.controller.ProductController;
 import com.nwt.containermanagement.dto.ContainerDTO;
 import com.nwt.containermanagement.dto.ProductDTO;
 import com.nwt.containermanagement.model.Container;
@@ -16,8 +17,11 @@ import org.springframework.validation.FieldError;
 import org.springframework.validation.Validator;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+
+import static java.lang.Integer.parseInt;
 
 @Service
 public class ContainerService {
@@ -31,7 +35,7 @@ public class ContainerService {
     @Autowired
     private Validator validator;
 
-    public ResponseEntity<String> createContainer(ContainerDTO containerDTO) {
+    public Container createContainer(ContainerDTO containerDTO) {
         Errors errors = new BeanPropertyBindingResult(containerDTO, "container");
         validator.validate(containerDTO,errors);
         if (errors.hasErrors()) {
@@ -40,15 +44,24 @@ public class ContainerService {
             if(fieldError.isPresent()){
                 body += fieldError.get().getDefaultMessage();
             }
-            return ResponseEntity.badRequest().body(body);
+            throw new RuntimeException(String.valueOf(ResponseEntity.badRequest().body(body)));
         }
         Container container = modelMapper.map(containerDTO, Container.class);
-        containerRepository.save(container);
-        return ResponseEntity.ok("Container created successfully");
+        return containerRepository.save(container);
     }
 
     public Iterable<Container> getAllContainers() {
         return containerRepository.findAll();
+    }
+
+    public Iterable<Container> getFullContainers() {
+        Collection<Container> fullContainers = new ArrayList<Container>();
+        containerRepository.findAll().forEach((c ->{
+            if(c.getStatus()==1){
+                fullContainers.add(c);
+            }
+        }));
+        return fullContainers;
     }
 
     public Container getContainer( Long id) {
@@ -65,30 +78,35 @@ public class ContainerService {
         return containerRepository.save(container);
     }
 
+    public Container changeStatus(Long id, int status) {
+        if (!containerRepository.existsById(id)) {
+            return null; // Handle case where product with given ID doesn't exist
+        }
+        Optional<Container> container = containerRepository.findById(id);
+        container.get().setStatus(status);
+        return containerRepository.save(container.get());
+    }
+
     public void deleteContainer(Long id) {
         containerRepository.deleteById(id);
     }
 
     public ContainerDTO addProductToContainer(Long containerId, ProductDTO productDTO) {
         Container container = containerRepository.findById(containerId).orElse(null);
-        if (container == null) {
-            // Handle case where container with given ID doesn't exist
+        if(container == null){
             return null;
         }
 
-        // Convert ProductDTO to Product entity
+        productDTO.setContainerId(containerId);
         Product product = modelMapper.map(productDTO, Product.class);
-
-        product.setContainer(container);
         productRepository.save(product);
 
-        // Add product to container
         List<Product> products = container.getProducts();
         products.add(product);
         container.setProducts(products);
+        container.setOccupancy((int)(container.getOccupancy() + (product.getMass() / container.getCapacity()) * 100));
         containerRepository.save(container);
 
-        // Convert Container entity back to ContainerDTO and return
         return modelMapper.map(container, ContainerDTO.class);
     }
 
@@ -106,6 +124,7 @@ public class ContainerService {
         };
 
         container.setProducts(new ArrayList<>());
+        container.setStatus(0);
         containerRepository.save(container);
         return mass;
     }

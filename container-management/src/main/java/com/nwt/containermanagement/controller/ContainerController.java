@@ -42,9 +42,15 @@ public class ContainerController {
         return containerService.getContainer(id);
     }
 
+    @Operation(summary = "Get waiting containers", description = "Get containters ready for pick up")
+    @GetMapping("/full")
+    public Iterable<Container> getFullContainers() {
+        return containerService.getFullContainers();
+    }
+
     @Operation(summary = "Add a container", description = "Add new container")
     @PostMapping
-    public ResponseEntity<String> addContainer(@RequestBody ContainerDTO containerDTO) {
+    public Container addContainer(@RequestBody ContainerDTO containerDTO) {
         return containerService.createContainer(containerDTO);
     }
 
@@ -52,6 +58,12 @@ public class ContainerController {
     @PutMapping("/{id}")
     public Container updateContainer(@PathVariable Long id, @RequestBody ContainerDTO containerDTO) {
         return containerService.updateContainer(id,containerDTO);
+    }
+
+    @Operation(summary = "Change container's status", description = "Change container's status")
+    @PutMapping("/{id}/status")
+    public Container updateContainerStauts(@PathVariable Long id,@RequestBody int status) {
+        return containerService.changeStatus(id,status);
     }
 
     @Operation(summary = "Delete container", description = "Delete container")

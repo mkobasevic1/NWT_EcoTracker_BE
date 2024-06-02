@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package com.nwt;
+
+option java_multiple_files = true;
+
+message Product {
+    int32 id = 1;
+    string name = 2;
+    int32 quantity = 3;
+    float mass = 4;
+    int32 type_id = 5;
+}
+
+message ProductType {
+    int32 id = 1;
+    string name = 2;
+}
+
+service ProductService {
+    rpc getProductType(ProductType) returns(ProductType){}
+}

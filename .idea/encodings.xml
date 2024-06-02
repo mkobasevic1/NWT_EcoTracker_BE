@@ -5,7 +5,10 @@
     <file url="file://$PROJECT_DIR$/container-management/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/container-management/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/eureka-server/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/system-events/grpc-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/system-events/proto/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/system-events/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/system-events/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/user-management/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/waste-collection-management/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/waste-collection-management/src/main/resources" charset="UTF-8" />

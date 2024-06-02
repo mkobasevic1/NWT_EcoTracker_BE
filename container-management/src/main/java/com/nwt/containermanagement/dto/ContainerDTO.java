@@ -20,16 +20,26 @@ public class ContainerDTO
     private Long companyId;
     private Long typeId;
     private List<ProductDTO> products;
+    private int status;
 
     protected ContainerDTO() {}
 
-    public ContainerDTO(Long id, String address, int capacity, int occupancy, Long companyId, Long typeId) {
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    public ContainerDTO(Long id, String address, int capacity, int occupancy, Long companyId, Long typeId, int status) {
         this.id = id;
         this.address = address;
         this.capacity = capacity;
         this.occupancy = occupancy;
         this.companyId = companyId;
         this.typeId = typeId;
+        this.status = status;
     }
 
     public Long getId() {

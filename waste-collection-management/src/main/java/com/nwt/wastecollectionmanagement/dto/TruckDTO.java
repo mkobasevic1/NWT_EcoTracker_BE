@@ -12,7 +12,6 @@ public class TruckDTO {
     @NotBlank(message = "Truck can't be registered without license plates")
     private String licensePlate;
     private Long carrierId;
-    private List<WasteCollectionDTO> wasteCollectionDTOS;
 
     public TruckDTO(Long id, Float capacity, String licensePlate, Long carrierId) {
         this.id = id;
@@ -53,13 +52,5 @@ public class TruckDTO {
 
     public void setCarrierId(Long carrierId) {
         this.carrierId = carrierId;
-    }
-
-    public List<WasteCollectionDTO> getWasteCollectionDTOS() {
-        return wasteCollectionDTOS;
-    }
-
-    public void setWasteCollectionDTOS(List<WasteCollectionDTO> wasteCollectionDTOS) {
-        this.wasteCollectionDTOS = wasteCollectionDTOS;
     }
 }

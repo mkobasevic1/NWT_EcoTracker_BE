@@ -49,6 +49,12 @@ public class WasteCollectionController {
         return wasteCollectionService.findForTruck(truckId);
     }
 
+    @Operation(summary = "Get Active waste collections for the truck", description = "Get waste collections for the truck")
+    @GetMapping("/truck_active/{truckId}")
+    public WasteCollectionDTO findActiveForTruck(@PathVariable Long truckId) {
+        return wasteCollectionService.findActiveForTruck(truckId);
+    }
+
     @Operation(summary = "Add waste collection", description = "Add a new waste collection")
     @PostMapping
     public ResponseEntity<String> addWasteCollection(@RequestBody WasteCollectionDTO wasteCollection) {
@@ -59,6 +65,12 @@ public class WasteCollectionController {
     @PutMapping("/{id}")
     public WasteCollection updateWasteCollection(@PathVariable Long id, @RequestBody WasteCollectionDTO wasteCollection) {
         return wasteCollectionService.update(id,wasteCollection);
+    }
+
+    @Operation(summary = "Change status", description = "Change waste collection status")
+    @PutMapping("/status")
+    public WasteCollection changeWasteCollectionStatus(@PathVariable Long id, @RequestBody int status) {
+        return wasteCollectionService.changeWasteColelctionStatus(id,status);
     }
 
     @Operation(summary = "Delete waste collection", description = "Delete waste collection by id")
