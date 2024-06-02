@@ -5,15 +5,13 @@ import com.nwt.usermanagement.model.Company;
 import com.nwt.usermanagement.service.CompanyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Companies", description = "Endpoints related to companies")
 @RestController
 @RequestMapping(path="/companies")
-@Validated
 public class CompanyController {
     @Autowired
     private CompanyService companyService;
@@ -32,8 +30,7 @@ public class CompanyController {
 
     @Operation(summary = "Add company", description = "Add a new company")
     @PostMapping
-    public Company addCompany(@Valid @RequestBody CompanyDTO companyDTO) {
-        System.out.println("Hello, world!");
+    public ResponseEntity<String> addCompany(@RequestBody CompanyDTO companyDTO) {
         return companyService.createCompany(companyDTO);
     }
 

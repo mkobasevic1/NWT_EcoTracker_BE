@@ -6,13 +6,13 @@ import com.nwt.usermanagement.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.validation.annotation.Validated;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name="Users", description="Endpoints related to users")
 @RestController
 @RequestMapping(path="/users")
-@Validated
+
 public class UserController {
     @Autowired
     private UserService userService;
@@ -31,7 +31,7 @@ public class UserController {
 
     @Operation(summary = "Add user", description = "Add a new user")
     @PostMapping
-    public User addUser(@RequestBody UserDTO userDTO) {
+    public ResponseEntity<String> addUser(@RequestBody UserDTO userDTO) {
         return userService.createUser(userDTO);
     }
 

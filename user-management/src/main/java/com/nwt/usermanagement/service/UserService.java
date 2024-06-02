@@ -5,7 +5,12 @@ import com.nwt.usermanagement.model.User;
 import com.nwt.usermanagement.repository.UserRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.Validator;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.FieldError;
 
 import java.util.Optional;
 
@@ -16,10 +21,23 @@ public class UserService {
 
     @Autowired
     private ModelMapper modelMapper;
-    public User createUser(UserDTO userDTO) {
-        User user = modelMapper.map(userDTO, User.class);
 
-        return userRepository.save(user);
+    @Autowired
+    private Validator validator;
+    public ResponseEntity<String> createUser(UserDTO userDTO) {
+        Errors errors = new BeanPropertyBindingResult(userDTO, "user");
+        validator.validate(userDTO,errors);
+        if (errors.hasErrors()) {
+            Optional<FieldError> fieldError = errors.getFieldErrors().stream().findFirst();
+            String body = "Validation failed: ";
+            if(fieldError.isPresent()){
+                body += fieldError.get().getDefaultMessage();
+            }
+            return ResponseEntity.badRequest().body(body);
+        }
+        User user = modelMapper.map(userDTO, User.class);
+        userRepository.save(user);
+        return ResponseEntity.ok("User created successfully");
     }
 
     public Iterable<User> getAllUsers() {

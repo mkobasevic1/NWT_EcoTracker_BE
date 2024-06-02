@@ -7,14 +7,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name="Roles", description="Endpoints for roles of users")
 @RestController
 @RequestMapping(path="/roles")
-@Validated
 public class RoleController {
     @Autowired
     private RoleService roleService;
@@ -34,12 +31,8 @@ public class RoleController {
     @Operation(summary = "Add role", description = "Add new role")
     @PostMapping
 
-    public ResponseEntity<String> addProductType(@RequestBody @Valid Role role, BindingResult bindingResult) {
-        if (bindingResult.hasErrors()) {
-            return ResponseEntity.badRequest().body("Validation failed");
-        }
-        roleService.addRole(role);
-        return ResponseEntity.ok("Role created successfully");
+    public ResponseEntity<String> addRole(@RequestBody Role role) {
+        return roleService.addRole(role);
     }
 
        /*public Role addRole(@RequestBody Role role) {

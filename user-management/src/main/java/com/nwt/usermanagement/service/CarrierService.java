@@ -5,7 +5,12 @@ import com.nwt.usermanagement.model.Carrier;
 import com.nwt.usermanagement.repository.CarrierRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BeanPropertyBindingResult;
+import org.springframework.validation.Errors;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.Validator;
 
 import java.util.Optional;
 
@@ -16,10 +21,23 @@ public class CarrierService {
     @Autowired
     private ModelMapper modelMapper;
 
-    public Carrier createCarrier(CarrierDTO carrierDTO) {
-        Carrier carrier = modelMapper.map(carrierDTO, Carrier.class);
+    @Autowired
+    private Validator validator;
 
-        return carrierRepository.save(carrier);
+    public ResponseEntity<String> createCarrier(CarrierDTO carrierDTO) {
+        Errors errors = new BeanPropertyBindingResult(carrierDTO, "carrier");
+        validator.validate(carrierDTO,errors);
+        if (errors.hasErrors()) {
+            Optional<FieldError> fieldError = errors.getFieldErrors().stream().findFirst();
+            String body = "Validation failed: ";
+            if(fieldError.isPresent()){
+                body += fieldError.get().getDefaultMessage();
+            }
+            return ResponseEntity.badRequest().body(body);
+        }
+        Carrier carrier = modelMapper.map(carrierDTO, Carrier.class);
+        carrierRepository.save(carrier);
+        return ResponseEntity.ok("Carrier created successfully");
     }
 
     public Iterable<Carrier> getAllCarriers() {
