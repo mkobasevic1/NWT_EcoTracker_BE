@@ -131,6 +131,7 @@ public class ContainerService {
         for(Product p : products){
             p.setContainer(null);
             mass+=p.getMass();
+            productRepository.save(p);
         };
 
         container.setProducts(new ArrayList<>());
