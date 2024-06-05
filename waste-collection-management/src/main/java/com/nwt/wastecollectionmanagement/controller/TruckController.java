@@ -24,6 +24,12 @@ public class TruckController {
         return tuckService.getAllTrucks();
     }
 
+    @Operation(summary = "Get truck for carrier", description = "Get truck for the carrier provided")
+    @GetMapping("/carrier/{id}")
+    public Truck getTruckForCarrier(@PathVariable Long id) {
+        return tuckService.getTruckForCarrier(id);
+    }
+
     @Operation(summary = "Get truck", description = "Get one truck by id")
     @GetMapping("/{id}")
     public Truck getTruckById(@PathVariable Long id) {

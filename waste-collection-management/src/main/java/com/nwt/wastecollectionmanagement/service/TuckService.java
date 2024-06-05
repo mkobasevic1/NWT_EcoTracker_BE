@@ -43,6 +43,14 @@ public class TuckService {
         return truckRepository.findById(id).orElse(null);
     }
 
+    public Truck getTruckForCarrier(Long carrierId) {
+
+        List<Truck> all = ((Collection<Truck>) truckRepository).stream().filter((truck -> {
+            return truck.getCarrierId() == carrierId;
+        })).toList();
+        return all.stream().findFirst().orElse(null);
+    }
+
     public ResponseEntity<String> addTruck(TruckDTO truckDTO) {
         Errors errors = new BeanPropertyBindingResult(truckDTO, "container");
         validator.validate(truckDTO,errors);

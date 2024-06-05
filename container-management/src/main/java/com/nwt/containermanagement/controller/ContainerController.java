@@ -48,6 +48,12 @@ public class ContainerController {
         return containerService.getFullContainers();
     }
 
+    @Operation(summary = "Get containers for company", description = "Get containters for one company")
+    @GetMapping("/company")
+    public Iterable<Container> getCompanyContainers(@RequestBody String companyId) {
+        return containerService.getCompanyContainers(companyId);
+    }
+
     @Operation(summary = "Add a container", description = "Add new container")
     @PostMapping
     public Container addContainer(@RequestBody ContainerDTO containerDTO) {

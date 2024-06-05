@@ -68,7 +68,7 @@ public class WasteCollectionController {
     }
 
     @Operation(summary = "Change status", description = "Change waste collection status")
-    @PutMapping("/status")
+    @PutMapping("/{id}/status")
     public WasteCollection changeWasteCollectionStatus(@PathVariable Long id, @RequestBody int status) {
         return wasteCollectionService.changeWasteColelctionStatus(id,status);
     }
