@@ -45,7 +45,7 @@ public class TuckService {
 
     public Truck getTruckForCarrier(Long carrierId) {
 
-        List<Truck> all = ((Collection<Truck>) truckRepository).stream().filter((truck -> {
+        List<Truck> all = ((Collection<Truck>) truckRepository.findAll()).stream().filter((truck -> {
             return truck.getCarrierId() == carrierId;
         })).toList();
         return all.stream().findFirst().orElse(null);
