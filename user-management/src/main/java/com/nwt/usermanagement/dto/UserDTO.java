@@ -15,7 +15,7 @@ public class UserDTO {
     @NotBlank(message = "Email is required")
     private String email;
 
-    @NotBlank(message = "Role id is required")
+
     private Long roleId;
 
     protected UserDTO() {}

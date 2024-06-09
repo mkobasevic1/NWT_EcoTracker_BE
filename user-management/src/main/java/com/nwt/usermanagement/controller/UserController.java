@@ -1,6 +1,7 @@
 package com.nwt.usermanagement.controller;
 
 import com.nwt.usermanagement.dto.UserDTO;
+import com.nwt.usermanagement.dto.UsernamePasswordDTO;
 import com.nwt.usermanagement.model.User;
 import com.nwt.usermanagement.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -27,6 +28,13 @@ public class UserController {
     @GetMapping("/{id}")
     public User getUserById(@PathVariable Long id) {
         return userService.getUser(id);
+    }
+
+
+    @Operation(summary = "Get user by username and password", description = "Get user by username and password")
+    @PostMapping("/login")
+    public User getUserByUsernameAndPassword(@RequestBody UsernamePasswordDTO usernamePasswordDTO) {
+        return userService.getUserByUsernameAndPassword(usernamePasswordDTO);
     }
 
     @Operation(summary = "Add user", description = "Add a new user")
