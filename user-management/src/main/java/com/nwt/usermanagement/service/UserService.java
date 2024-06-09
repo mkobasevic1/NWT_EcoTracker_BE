@@ -1,6 +1,7 @@
 package com.nwt.usermanagement.service;
 
 import com.nwt.usermanagement.dto.UserDTO;
+import com.nwt.usermanagement.dto.UsernamePasswordDTO;
 import com.nwt.usermanagement.model.User;
 import com.nwt.usermanagement.repository.UserRepository;
 import org.modelmapper.ModelMapper;
@@ -47,6 +48,21 @@ public class UserService {
     public User getUser( Long id) {
         Optional<User> user = userRepository.findById(id);
         return user.orElse(null);
+    }
+
+    public User getUserByUsernameAndPassword(UsernamePasswordDTO usernamePasswordDTO) {
+        Iterable<User> users = userRepository.findAll();
+        boolean found = false;
+        Optional<User> foundUser = null;
+        for (User user : users) {
+            if (usernamePasswordDTO.getUsername().equals(user.getUsername()) && usernamePasswordDTO.getPassword().equals(user.getPassword())) {
+                found = true;
+                foundUser = Optional.of(user);
+                break;
+            }
+        }
+
+        return foundUser.orElse(null);
     }
 
     public User updateUser(Long id, UserDTO userDTO) {
