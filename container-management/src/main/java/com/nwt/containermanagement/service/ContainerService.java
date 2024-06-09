@@ -136,6 +136,7 @@ public class ContainerService {
 
         container.setProducts(new ArrayList<>());
         container.setStatus(0);
+        container.setOccupancy(0);
         containerRepository.save(container);
         return mass;
     }
