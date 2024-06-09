@@ -67,7 +67,7 @@ public class ContainerService {
     public Iterable<Container> getCompanyContainers(String companyId) {
         Collection<Container> companyContainers = new ArrayList<Container>();
         containerRepository.findAll().forEach((c ->{
-            if(c.getStatus()==0 && c.getCompanyId() == companyId){
+            if(c.getCompanyId().compareTo(companyId) == 0){
                 companyContainers.add(c);
             }
         }));

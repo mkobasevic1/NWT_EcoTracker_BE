@@ -49,8 +49,8 @@ public class ContainerController {
     }
 
     @Operation(summary = "Get containers for company", description = "Get containters for one company")
-    @GetMapping("/company")
-    public Iterable<Container> getCompanyContainers(@RequestBody String companyId) {
+    @GetMapping("/company/{companyId}")
+    public Iterable<Container> getCompanyContainers(@PathVariable String companyId) {
         return containerService.getCompanyContainers(companyId);
     }
 
