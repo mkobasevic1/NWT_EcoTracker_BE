@@ -4,12 +4,10 @@ import com.nwt.wastecollectionmanagement.dto.TruckDTO;
 import com.nwt.wastecollectionmanagement.dto.WasteCollectionDTO;
 import com.nwt.wastecollectionmanagement.model.Depot;
 import com.nwt.wastecollectionmanagement.model.Truck;
-import com.nwt.wastecollectionmanagement.model.WasteCollection;
 import com.nwt.wastecollectionmanagement.repository.DepotRepository;
 import com.nwt.wastecollectionmanagement.repository.TruckRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cloud.client.loadbalancer.LoadBalancerClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.BeanPropertyBindingResult;
@@ -25,7 +23,7 @@ public class TuckService {
     @Autowired
     private TruckRepository truckRepository;
     @Autowired
-    private DepotRepository depotService;
+    private DepotRepository depotRepository;
     @Autowired
     private Validator validator;
     @Autowired
@@ -84,17 +82,16 @@ public class TuckService {
         if (!truckRepository.existsById(truckId)) {
             return ResponseEntity.badRequest().body("Truck with id "+truckId+" does not exist");
         }
-        if (!depotService.existsById(depotId)) {
+        if (!depotRepository.existsById(depotId)) {
             return ResponseEntity.badRequest().body("Depot with id "+depotId+" does not exist");
         }
-        Depot depot = depotService.findById(truckId).orElse(null);
+        Depot depot = depotRepository.findById(truckId).orElse(null);
         WasteCollectionDTO truckWasteCollectionDTO = wasteCollectionService.findActiveForTruck(truckId);
-        WasteCollection wasteCollection = modelMapper.map(truckWasteCollectionDTO,WasteCollection.class);
+        depot.setOccupancy((int) (depot.getOccupancy() + truckWasteCollectionDTO.getCollectionMass()/depot.getCapacity()));
+        depotRepository.save(depot);
         truckWasteCollectionDTO.setStatus(0);
         truckWasteCollectionDTO.setDepotId(depotId);
         wasteCollectionService.update(truckWasteCollectionDTO.getId(),truckWasteCollectionDTO);
-        depot.setOccupancy((int) (depot.getOccupancy() + truckWasteCollectionDTO.getCollectionMass()/depot.getCapacity()));
-        depotService.save(depot);
         return ResponseEntity.ok("Truck is empty");
     }
 
