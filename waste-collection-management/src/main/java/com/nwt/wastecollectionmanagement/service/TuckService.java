@@ -87,15 +87,14 @@ public class TuckService {
         if (!depotService.existsById(depotId)) {
             return ResponseEntity.badRequest().body("Depot with id "+depotId+" does not exist");
         }
-        Optional<Depot> depot = depotService.findById(depotId);
-        List<WasteCollection> depotWasteCollections = depot.get().getWasteCollections();
-        Optional<Truck> truck = truckRepository.findById(truckId);
+        Depot depot = depotService.findById(truckId).orElse(null);
         WasteCollectionDTO truckWasteCollectionDTO = wasteCollectionService.findActiveForTruck(truckId);
         WasteCollection wasteCollection = modelMapper.map(truckWasteCollectionDTO,WasteCollection.class);
-        depotWasteCollections.add(wasteCollection);
         truckWasteCollectionDTO.setStatus(0);
         truckWasteCollectionDTO.setDepotId(depotId);
         wasteCollectionService.update(truckWasteCollectionDTO.getId(),truckWasteCollectionDTO);
+        depot.setOccupancy((int) (depot.getOccupancy() + truckWasteCollectionDTO.getCollectionMass()/depot.getCapacity()));
+        depotService.save(depot);
         return ResponseEntity.ok("Truck is empty");
     }
 

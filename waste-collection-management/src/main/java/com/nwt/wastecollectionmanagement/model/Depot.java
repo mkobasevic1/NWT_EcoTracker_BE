@@ -23,17 +23,9 @@ public class Depot {
     @Max(value = 100, message = "Occupancy must be between 0 and 100")
     private Integer occupancy;
 
-    public List<WasteCollection> getWasteCollections() {
-        return wasteCollections;
-    }
-
-    public void setWasteCollections(List<WasteCollection> wasteCollections) {
-        this.wasteCollections = wasteCollections;
-    }
-
-    @OneToMany(mappedBy = "depot", cascade = CascadeType.ALL)
-    @JsonIgnore
-    private List<WasteCollection> wasteCollections;
+    //@OneToMany(mappedBy = "depot", cascade = CascadeType.ALL)
+    //@JsonIgnore
+    //private List<WasteCollection> wasteCollections;
 
     // Constructors, getters, and setters
     protected Depot(){};
