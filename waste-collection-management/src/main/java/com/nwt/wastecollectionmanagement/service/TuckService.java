@@ -85,7 +85,7 @@ public class TuckService {
         if (!depotRepository.existsById(depotId)) {
             return ResponseEntity.badRequest().body("Depot with id "+depotId+" does not exist");
         }
-        Depot depot = depotRepository.findById(truckId).orElse(null);
+        Depot depot = depotRepository.findById(depotId).orElse(null);
         WasteCollectionDTO truckWasteCollectionDTO = wasteCollectionService.findActiveForTruck(truckId);
         depot.setOccupancy((int) (depot.getOccupancy() + truckWasteCollectionDTO.getCollectionMass()/depot.getCapacity()));
         depotRepository.save(depot);
