@@ -74,6 +74,15 @@ public class TuckService {
         return truckRepository.save(container);
     }
 
+    public Truck addCarrierToTruck(Long truckId, Long carrierId) {
+        if (!truckRepository.existsById(truckId)) {
+            return null;
+        }
+        Truck truck = truckRepository.findById(truckId).orElse(null);
+        truck.setCarrierId(carrierId);
+        return truckRepository.save(truck);
+    }
+
     public void deleteTruck(Long id) {
         truckRepository.deleteById(id);
     }
@@ -85,7 +94,7 @@ public class TuckService {
         if (!depotRepository.existsById(depotId)) {
             return ResponseEntity.badRequest().body("Depot with id "+depotId+" does not exist");
         }
-        Depot depot = depotRepository.findById(truckId).orElse(null);
+        Depot depot = depotRepository.findById(depotId).orElse(null);
         WasteCollectionDTO truckWasteCollectionDTO = wasteCollectionService.findActiveForTruck(truckId);
         depot.setOccupancy((int) (depot.getOccupancy() + truckWasteCollectionDTO.getCollectionMass()/depot.getCapacity()));
         depotRepository.save(depot);

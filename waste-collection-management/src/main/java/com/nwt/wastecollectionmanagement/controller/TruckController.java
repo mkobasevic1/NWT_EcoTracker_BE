@@ -48,6 +48,12 @@ public class TruckController {
         return tuckService.updateTruck(id,truckDTO);
     }
 
+    @Operation(summary = "Assign a carrier to truck", description = "Assign a carrier to truck")
+    @PutMapping("/{truckId}/carrier/{carrierId}")
+    public Truck addCarrierToTruck(@PathVariable Long truckId, @PathVariable Long carrierId) {
+        return tuckService.addCarrierToTruck(truckId,carrierId);
+    }
+
     @Operation(summary = "Delete truck", description = "Delete truck by id")
     @DeleteMapping("/{id}")
     public void deleteTruck(@PathVariable Long id) {
