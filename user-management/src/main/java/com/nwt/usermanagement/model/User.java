@@ -1,7 +1,9 @@
 package com.nwt.usermanagement.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class User {
@@ -10,15 +12,20 @@ public class User {
     private Long id;
 
     @NotBlank(message = "Username is required")
+    @NotNull(message = "Username is required")
     private String username;
 
     @NotBlank(message = "Password is required")
+    @NotNull(message = "Password is required")
     private String password;
 
     @NotBlank(message = "Email is required")
+    @NotNull(message = "Email is required")
+    @Email(message = "Email is not correct")
     private String email;
     @ManyToOne
     @JoinColumn(name = "role_id")
+    @NotNull(message = "Role is required")
     private Role role;
 
 

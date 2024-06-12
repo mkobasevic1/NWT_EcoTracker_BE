@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Role {
@@ -14,6 +15,7 @@ public class Role {
     private String description;
 
     @NotBlank(message = "Name is required")
+    @NotNull(message = "Name is required")
     private String name;
 
     protected Role(){};
