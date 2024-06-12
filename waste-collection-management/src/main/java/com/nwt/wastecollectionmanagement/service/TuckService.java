@@ -74,6 +74,15 @@ public class TuckService {
         return truckRepository.save(container);
     }
 
+    public Truck addCarrierToTruck(Long truckId, Long carrierId) {
+        if (!truckRepository.existsById(truckId)) {
+            return null;
+        }
+        Truck truck = truckRepository.findById(truckId).orElse(null);
+        truck.setCarrierId(carrierId);
+        return truckRepository.save(truck);
+    }
+
     public void deleteTruck(Long id) {
         truckRepository.deleteById(id);
     }
