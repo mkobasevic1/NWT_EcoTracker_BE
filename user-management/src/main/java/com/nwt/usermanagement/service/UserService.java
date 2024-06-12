@@ -13,7 +13,7 @@ import org.springframework.validation.BeanPropertyBindingResult;
 import org.springframework.validation.Errors;
 import org.springframework.validation.FieldError;
 
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class UserService {
@@ -72,6 +72,13 @@ public class UserService {
         userDTO.setId(id);
         User user = modelMapper.map(userDTO, User.class);
         return userRepository.save(user);
+    }
+
+    public Boolean checkUsernameExist(String username) {
+        List<User> all = ((Collection<User>) userRepository.findAll()).stream().filter((user -> {
+            return Objects.equals(user.getUsername(), username);
+        })).toList();
+        return !all.isEmpty();
     }
     public void deleteUser(Long id) {
         userRepository.deleteById(id);

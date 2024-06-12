@@ -30,7 +30,6 @@ public class UserController {
         return userService.getUser(id);
     }
 
-
     @Operation(summary = "Get user by username and password", description = "Get user by username and password")
     @PostMapping("/login")
     public User getUserByUsernameAndPassword(@RequestBody UsernamePasswordDTO usernamePasswordDTO) {
@@ -47,6 +46,12 @@ public class UserController {
     @PutMapping("/{id}")
     public User updateUser(@PathVariable Long id, @RequestBody UserDTO userDTO) {
       return userService.updateUser(id, userDTO);
+    }
+
+    @Operation(summary = "Check if username exist", description = "Check if username exist")
+    @PutMapping("/username")
+    public Boolean checkUsername(@RequestBody String username) {
+        return userService.checkUsernameExist(username);
     }
 
     @Operation(summary = "Delete user", description = "Delete user with provided id")
